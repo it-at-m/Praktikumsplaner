@@ -21,6 +21,8 @@ jobs:
         include: # Add or modify paths according to your project structure
           - app-path: praktikumsplaner-backend
           - app-path: praktikumsplaner-frontend
+          - app-path: praktikumsplaner-test
+
 
     steps:
       - uses: it-at-m/lhm_actions/action-templates/actions/action-checkout@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
