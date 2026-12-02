@@ -55,7 +55,10 @@ public class LoginSteps {
 
     @Angenommen("man befindet sich auf der Praktikumsplaner Website")
     public void angenommenManBefindetSichAufDerPraktikumsplanerWebsite() {
-        LOGIN_PAGE.navigateToPage("https://praktikumsplaner-test.muenchen.de/");
+        //Pipeline
+        //LOGIN_PAGE.navigateToPage(System.getenv("TEST_URL"));
+        //Lokal
+        LOGIN_PAGE.navigateToPage(System.getProperty("testurl"));
     }
 
     @Wenn("Sie die korrekten Credentials eines Users aus dem TestUserPool eingeben")

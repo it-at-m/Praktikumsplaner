@@ -30,7 +30,7 @@ public class TestData {
         TEST.addSystem("PRAKTIKUMSPLANER", System.getenv("TEST_URL"));
         //Lokal via Kommandozeilenparameter
         //TEST.addSystem("PRAKTIKUMSPLANER", System.getProperty("testurl"));
-		
+
         ScenarioLogManager.getLogger().info("<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<Finished initialization of test data<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<");
     }
 }
