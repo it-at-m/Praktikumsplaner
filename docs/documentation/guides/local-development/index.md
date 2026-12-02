@@ -130,9 +130,8 @@ It is configured so that a connection to the infrastructure is established by de
 
 ## Local Development
 
-For Local Development you have two options. You can either start all the services with or without security features.
-For the Spring Applications (Backend & ApiGateway) this is realized via profiles.
-For the Vue Application (frontend) this is realized via "modes".
+For local development, the backend always enforces authentication. The API Gateway and Vue application (frontend)
+can still be started with or without their respective security features, using profiles and modes.
 Usually the Frontend is packaged within the ApiGateway and the ApiGateway serves it to the user.
 This process would be very time-consuming, so we implemented a way to test all the features with the vite dev server.
 In the `package.json` in the scripts section we defined `security` and `serve`, where `security` starts with the
@@ -142,7 +141,6 @@ The table below shows the possible startup configurations for the different part
 
 | Service     | Startup                                | Behavior                                                                                                                                                                                                                                   |
 | ----------- | -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Backend     | profiles=local,db-postgres,no-security | Starts the backend without security features and tries to connect to the postgres-DB provided by the local stack (Docker-Compose)                                                                                                          |
 | Backend     | profiles=local,db-postgres             | Starts the backend with security features and tries to connect to the postgres-DB provided by the local stack (Docker-Compose). This needs an API-Gateway with active security to work.                                                    |
 | API-Gateway | profiles=local,no-security             | Starts the API-Gateway without security features.                                                                                                                                                                                          |
 | API-Gateway | profiles=local                         | Starts the API-Gateway with security features. It tries to connect to the local keycloak provided by the local stack (Docker-Compose).                                                                                                     |

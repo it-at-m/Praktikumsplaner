@@ -38,7 +38,7 @@ import org.springframework.web.client.RestClientException;
  */
 @Slf4j
 @Component
-@Profile("!no-security & keycloak-permissions")
+@Profile("keycloak-permissions")
 public final class KeycloakPermissionsAuthoritiesConverter implements Converter<Jwt, Collection<GrantedAuthority>> {
 
     private static final String AUTHENTICATION_CACHE_NAME = "authentication_cache";

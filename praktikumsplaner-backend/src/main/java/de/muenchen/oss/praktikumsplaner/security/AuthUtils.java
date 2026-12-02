@@ -2,7 +2,6 @@ package de.muenchen.oss.praktikumsplaner.security;
 
 import de.muenchen.oss.praktikumsplaner.configuration.security.SecurityProperties;
 import lombok.RequiredArgsConstructor;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
@@ -15,7 +14,6 @@ import org.springframework.web.server.ResponseStatusException;
  * Utilities for authentication data.
  */
 @Component
-@Profile("!no-security")
 @RequiredArgsConstructor
 public class AuthUtils {
 

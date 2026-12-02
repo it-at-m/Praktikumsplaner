@@ -1,13 +1,11 @@
 package de.muenchen.oss.praktikumsplaner.rest;
 
-import static de.muenchen.oss.praktikumsplaner.TestUtils.getJwtAuthenticationToken;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.authentication;
+import static de.muenchen.oss.praktikumsplaner.TestConstants.TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import de.muenchen.oss.praktikumsplaner.domain.dtos.PraktikumsstelleDto;
 import de.muenchen.oss.praktikumsplaner.domain.enums.Bildungsrichtung;
-import de.muenchen.oss.praktikumsplaner.security.Authorities;
 import java.util.List;
 import java.util.UUID;
 import org.assertj.core.api.Assertions;
@@ -15,6 +13,7 @@ import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -77,6 +76,6 @@ class PraktikumsstellenControllerTestdataIntegrationTest extends AbstractTestdat
     private MockHttpServletRequestBuilder createGetRequestWithZeitraum(final String meldezeitraumAlias) {
         return MockMvcRequestBuilders.get("/praktikumsstellen")
                 .param("meldezeitraum", meldezeitraumAlias)
-                .with(authentication(getJwtAuthenticationToken(Authorities.AuthoritiesEnum.AUSBILDUNGSLEITUNG)));
+                .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
     }
 }
