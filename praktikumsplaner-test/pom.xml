@@ -119,21 +119,21 @@
         <dependency>
             <groupId>de.muenchen.ataf</groupId>
             <artifactId>core</artifactId>
-            <version>0.3.3</version>
+            <version>0.3.4</version>
             <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/de.muenchen.ataf/rest -->
         <dependency>
             <groupId>de.muenchen.ataf</groupId>
             <artifactId>rest</artifactId>
-            <version>0.3.3</version>
+            <version>0.3.4</version>
             <scope>compile</scope>
         </dependency>
         <!-- Source: https://mvnrepository.com/artifact/de.muenchen.ataf/web -->
         <dependency>
             <groupId>de.muenchen.ataf</groupId>
             <artifactId>web</artifactId>
-            <version>0.3.3</version>
+            <version>0.3.4</version>
             <scope>compile</scope>
         </dependency>
     </dependencies>
