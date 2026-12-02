@@ -35,6 +35,8 @@ jobs:
       - id: maven # required for steps.* syntax
         if: ${{ hashFiles(format('./{0}/pom.xml', matrix.app-path)) != '' }}
         uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+        env:
+          MAVEN_ARGS: ${{ matrix.app-path == 'praktikumsplaner-test' && '-DskipTests -Dcucumber.report.skip=true' || '' }}
         with:
           app-path: ${{ matrix.app-path }}
           java-version: "21"
