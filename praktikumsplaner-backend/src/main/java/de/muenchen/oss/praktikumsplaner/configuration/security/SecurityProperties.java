@@ -28,6 +28,8 @@ public class SecurityProperties {
      */
     @NotBlank private String clientId;
 
+    @NotBlank private String usernameClaim = "preferred_username";
+
     /**
      * URI of the endpoint used for fetching permissions,
      * see also {@link KeycloakPermissionsAuthoritiesConverter}.

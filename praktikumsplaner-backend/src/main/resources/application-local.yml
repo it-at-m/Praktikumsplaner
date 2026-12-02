@@ -1,6 +1,8 @@
 server:
   port: 8082
 spring:
+  jmx:
+    enabled: true
   # Spring JPA
   jpa:
     # Logging for database operation
@@ -21,6 +23,8 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: ${sso.url}/auth/realms/${sso.realm}/protocol/openid-connect/certs
+          audiences:
+            - ${sso.client}
   mail:
     host: localhost
     port: 1025

@@ -1,3 +1,10 @@
+server:
+  request:
+    header:
+      forwarded:
+        strategy: framework
+        use-prefix: true
+
 spring:
   main:
     banner-mode: console
@@ -13,17 +20,23 @@ spring:
     hibernate:
       # schema is managed by Flyway, only validate
       ddl-auto: validate
-      naming:
-        physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
+    properties:
+      hibernate:
+        physical_naming_strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl
     open-in-view: false # Disable OSIV
+  web:
+    error:
+      whitelabel:
+        enabled: false
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          authority-prefix: "ROLE_"
+          authorities-claim-expressions: "['resource_access']['${refarch.security.client-id}']['roles']"
   flyway:
     locations:
       - classpath:db/migration/schema
-
-server:
-  error:
-    whitelabel:
-      enabled: false
 
 # Config for spring actuator endpoints
 management:
@@ -50,6 +63,10 @@ management:
       access: read_only
     sbom:
       access: read_only
+  otlp:
+    metrics:
+      export:
+        enabled: false
   info:
     env:
       enabled: true
@@ -64,6 +81,8 @@ springdoc:
   # Disable swagger-ui as default
   swagger-ui:
     enabled: false
+    csrf:
+      enabled: true
   api-docs:
     version: openapi_3_0
     enabled: false
