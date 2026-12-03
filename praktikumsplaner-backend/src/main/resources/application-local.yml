@@ -23,8 +23,6 @@ spring:
       resourceserver:
         jwt:
           jwk-set-uri: ${sso.url}/auth/realms/${sso.realm}/protocol/openid-connect/certs
-          audiences:
-            - ${sso.client}
   mail:
     host: localhost
     port: 1025
