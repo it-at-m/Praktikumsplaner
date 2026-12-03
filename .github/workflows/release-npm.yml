@@ -25,24 +25,28 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write # can be removed if use-pr is 'false'
-      #id-token: write # required when publishing with `npm publish --provenance`
+      pull-requests: write # must be removed if use-pr is 'false'
+      # id-token: write # required when publishing with `npm publish --provenance`
     outputs:
       ARTIFACT_NAME: ${{ steps.build.outputs.artifact-name }}
       ARTIFACT_VERSION: ${{ steps.release-npm-artifact.outputs.ARTIFACT_VERSION }}
     steps:
       - id: release-npm-artifact
-        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-release@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-release@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:
           app-path: ${{ inputs.app-path }}
-          node-version: "24"
           releaseVersion: ${{ inputs.release-version }}
           use-pr: "true"
       - id: build
-        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-build@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+        uses: it-at-m/lhm_actions/action-templates/actions/action-npm-build@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:
           app-path: ${{ inputs.app-path }}
-          node-version: "24"
+      # necessary to publish to npm registry
+      # docs: https://it-at-m.github.io/lhm_actions/workflows.html#npm
+      # - id: publish
+      #   shell: bash
+      #   working-directory: ./${{ inputs.app-path }}
+      #   run: npm publish --provenance --access public
 
   release-npm-image:
     needs: release-npm-artifact
@@ -50,16 +54,17 @@ jobs:
     permissions:
       packages: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:
           path: ${{ inputs.app-path }}
-          image-name: ${{ inputs.app-path }}
           artifact-name: ${{ needs.release-npm-artifact.outputs.ARTIFACT_NAME }}
-          registry-password: ${{ secrets.GITHUB_TOKEN }}
-          registry-username: ${{ github.actor }}
+          image-name: ${{ inputs.app-path }}
           image-tags: |
             type=semver,pattern={{version}},value=${{ needs.release-npm-artifact.outputs.ARTIFACT_VERSION }}
             type=raw,value=latest
+          platforms: "linux/amd64,linux/arm64"
+          registry-password: ${{ secrets.GITHUB_TOKEN }}
+          registry-username: ${{ github.actor }}
 
   release-npm-github:
     needs: release-npm-artifact
@@ -67,7 +72,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-create-github-release@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-create-github-release@4485daa4781dde13e7d9d5f4d8acbe33f993299c # v1.7.0
         with:
           artifact-name: ${{ needs.release-npm-artifact.outputs.ARTIFACT_NAME }}
+          artifact-path: ${{ needs.release-npm-artifact.outputs.ARTIFACT_NAME }}.zip
+          skip-artifact-decompress: true
           tag-name: ${{ inputs.app-path }}-${{ needs.release-npm-artifact.outputs.ARTIFACT_VERSION }}
+          generate-release-notes: true
