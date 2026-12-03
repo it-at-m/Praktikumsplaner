@@ -21,8 +21,6 @@ public final class TestConstants {
 
     public static final String TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION = "Bearer AUSBILDUNGSLEITUNG";
 
-    public static final String TESTCONTAINERS_POSTGRES_IMAGE = "postgres:17.4-alpine3.21";
-
     @NoArgsConstructor
     @Getter
     @Setter
