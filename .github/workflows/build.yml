@@ -20,8 +20,11 @@ jobs:
       matrix:
         include: # Add or modify paths according to your project structure
           - app-path: praktikumsplaner-backend
+            build-image: true
           - app-path: praktikumsplaner-frontend
+            build-image: true
           - app-path: praktikumsplaner-test
+            maven-args: -DskipTests -Dcucumber.report.skip=true
 
 
     steps:
@@ -36,11 +39,11 @@ jobs:
         if: ${{ hashFiles(format('./{0}/pom.xml', matrix.app-path)) != '' }}
         uses: it-at-m/lhm_actions/action-templates/actions/action-maven-build@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
         env:
-          MAVEN_ARGS: ${{ matrix.app-path == 'praktikumsplaner-test' && '-DskipTests -Dcucumber.report.skip=true' || '' }}
+          MAVEN_ARGS: ${{ matrix.maven-args }}
         with:
           app-path: ${{ matrix.app-path }}
           java-version: "21"
-      - if: github.ref == 'refs/heads/main'
+      - if: github.ref == 'refs/heads/main' && matrix.build-image
         uses: it-at-m/lhm_actions/action-templates/actions/action-build-image@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
         with:
           path: ${{ matrix.app-path }}
