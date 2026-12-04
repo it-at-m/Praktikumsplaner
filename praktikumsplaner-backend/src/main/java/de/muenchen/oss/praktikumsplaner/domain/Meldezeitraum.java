@@ -1,5 +1,7 @@
 package de.muenchen.oss.praktikumsplaner.domain;
 
+import static java.sql.Types.TIMESTAMP;
+
 import de.muenchen.oss.praktikumsplaner.annotations.StartDateBeforeEndDate;
 import jakarta.persistence.Entity;
 import jakarta.validation.constraints.NotBlank;
@@ -12,6 +14,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.JdbcTypeCode;
 
 @Entity
 @Getter
@@ -26,7 +29,9 @@ public class Meldezeitraum extends BaseEntity {
 
     @Size(max = 255, message = "Name für Zeitraum darf nicht länger als {max} Zeichen sein.") @NotBlank private String zeitraumName;
 
+    @JdbcTypeCode(TIMESTAMP)
     @NotNull private LocalDate startZeitpunkt;
 
+    @JdbcTypeCode(TIMESTAMP)
     @NotNull private LocalDate endZeitpunkt;
 }

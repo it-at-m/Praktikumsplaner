@@ -1,5 +1,6 @@
 package de.muenchen.oss.praktikumsplaner.rest;
 
+import static de.muenchen.oss.praktikumsplaner.TestConstants.TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import de.muenchen.oss.praktikumsplaner.domain.dtos.MeldezeitraumDto;
@@ -13,6 +14,7 @@ import lombok.val;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
@@ -69,7 +71,8 @@ class MeldezeitraumControllerTestdataIntegrationTest extends AbstractTestdataInt
         }
 
         private MockHttpServletRequestBuilder createGetRequestWithPeriod(final String periodParameterValue) {
-            val getRequest = MockMvcRequestBuilders.get("/meldezeitraum");
+            val getRequest = MockMvcRequestBuilders.get("/meldezeitraum")
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
             if (periodParameterValue != null) {
                 getRequest.param("period", periodParameterValue);
             }

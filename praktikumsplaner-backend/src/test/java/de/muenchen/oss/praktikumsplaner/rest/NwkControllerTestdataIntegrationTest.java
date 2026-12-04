@@ -1,5 +1,6 @@
 package de.muenchen.oss.praktikumsplaner.rest;
 
+import static de.muenchen.oss.praktikumsplaner.TestConstants.TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import de.muenchen.oss.praktikumsplaner.domain.dtos.NwkDto;
@@ -13,6 +14,7 @@ import lombok.val;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpHeaders;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -24,7 +26,8 @@ class NwkControllerTestdataIntegrationTest extends AbstractTestdataIntegrationTe
 
         @Test
         void hasNwksForAllDirectionsWhenRequestingWithStatusActive() throws Exception {
-            val request = MockMvcRequestBuilders.get("/nachwuchskraft");
+            val request = MockMvcRequestBuilders.get("/nachwuchskraft")
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
 
             val requestResult = mockMvc.perform(request).andExpect(status().isOk()).andReturn();
             val responseBody = objectMapper.readValue(requestResult.getResponse().getContentAsString(), NwkDto[].class);
@@ -39,7 +42,8 @@ class NwkControllerTestdataIntegrationTest extends AbstractTestdataIntegrationTe
 
         @Test
         void hasJahrgangOfTheCurrentAndUpToLastTwoYearsWhenRequestingWithStatusActive() throws Exception {
-            val request = MockMvcRequestBuilders.get("/nachwuchskraft");
+            val request = MockMvcRequestBuilders.get("/nachwuchskraft")
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
 
             val requestResult = mockMvc.perform(request).andExpect(status().isOk()).andReturn();
             val responseBody = objectMapper.readValue(requestResult.getResponse().getContentAsString(), NwkDto[].class);
@@ -65,16 +69,20 @@ class NwkControllerTestdataIntegrationTest extends AbstractTestdataIntegrationTe
         void movesNwkToInactiveStateWhenDeleted() throws Exception {
             final UUID nwkId = UUID.fromString("00000000-0000-0000-0000-000000000001");
 
-            mockMvc.perform(MockMvcRequestBuilders.delete("/nachwuchskraft/{nwkId}", nwkId))
+            mockMvc.perform(MockMvcRequestBuilders.delete("/nachwuchskraft/{nwkId}", nwkId)
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION))
                     .andExpect(status().isOk());
 
-            final MockHttpServletRequestBuilder activeRequest = MockMvcRequestBuilders.get("/nachwuchskraft");
+            final MockHttpServletRequestBuilder activeRequest = MockMvcRequestBuilders.get("/nachwuchskraft")
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
             final MvcResult activeResponse = mockMvc.perform(activeRequest)
                     .andExpect(status().isOk())
                     .andReturn();
             final NwkDto[] activeNwks = objectMapper.readValue(activeResponse.getResponse().getContentAsString(), NwkDto[].class);
 
-            final MockHttpServletRequestBuilder inactiveRequest = MockMvcRequestBuilders.get("/nachwuchskraft").param("state", "INACTIVE");
+            final MockHttpServletRequestBuilder inactiveRequest = MockMvcRequestBuilders.get("/nachwuchskraft")
+                    .param("state", "INACTIVE")
+                    .header(HttpHeaders.AUTHORIZATION, TEST_AUSBILDUNGSLEITUNG_AUTHORIZATION);
             final MvcResult inactiveResponse = mockMvc.perform(inactiveRequest)
                     .andExpect(status().isOk())
                     .andReturn();

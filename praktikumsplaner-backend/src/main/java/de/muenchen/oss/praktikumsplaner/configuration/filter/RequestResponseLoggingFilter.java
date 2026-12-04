@@ -10,8 +10,8 @@ import java.io.IOException;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.springframework.boot.web.servlet.FilterRegistration;
-import org.springframework.context.annotation.Profile;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.core.context.SecurityContext;
 import org.springframework.stereotype.Component;
@@ -20,7 +20,6 @@ import org.springframework.web.filter.OncePerRequestFilter;
 /**
  * This filter logs the username for requests.
  */
-@Profile("!no-security")
 @Component
 @FilterRegistration(urlPatterns = "/*", order = 1)
 @Slf4j
@@ -31,6 +30,7 @@ public class RequestResponseLoggingFilter extends OncePerRequestFilter {
             HttpMethod.DELETE.name());
 
     private final SecurityProperties securityProperties;
+    private final AuthUtils authUtils;
 
     /**
      * Logging mode to use for incoming HTTP requests
@@ -56,12 +56,13 @@ public class RequestResponseLoggingFilter extends OncePerRequestFilter {
      * {@inheritDoc}
      */
     @Override
-    protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response, final FilterChain filterChain)
+    protected void doFilterInternal(final @NonNull HttpServletRequest request, final @NonNull HttpServletResponse response,
+            final @NonNull FilterChain filterChain)
             throws ServletException, IOException {
         filterChain.doFilter(request, response);
         if (checkForLogging(request)) {
             log.info("User {} executed {} on URI {} with http status {}",
-                    AuthUtils.getUsername(),
+                    authUtils.getUsername(),
                     request.getMethod(),
                     request.getRequestURI(),
                     response.getStatus());
