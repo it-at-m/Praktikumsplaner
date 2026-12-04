@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: it-at-m/lhm_actions/action-templates/actions/action-dockercompose-healthcheck@877aafa9f0732cbc91819b60d237c351ea88f95c # v1.0.34
+      - uses: it-at-m/lhm_actions/action-templates/actions/action-dockercompose-healthcheck@e09379ce5903563b0b9e30dde43a359119c1cf3a # v1.8.0
         with:
           skip-exited: true # required for keycloakmigration init container
           compose-file-path: "./stack/"
