@@ -61,7 +61,7 @@ services:
       - no-new-privileges:true
 
   pg-admin:
-    image: dpage/pgadmin4:9.12.0@sha256:10137f33be7ed61e47f56004493710cb5b80ba7fb0ca01758855e242f1f284a7
+    image: dpage/pgadmin4:9.20.0@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
     depends_on:
       - postgres
     environment:
