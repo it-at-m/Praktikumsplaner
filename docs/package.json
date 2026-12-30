@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@mdi/js": "7.4.47",
-    "markdown-it-footnote": "4.0.0"
+    "markdown-it-footnote": "4.2.0"
   },
   "devDependencies": {
     "@muenchen/prettier-codeformat": "1.0.2",
